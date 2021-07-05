@@ -2,7 +2,7 @@
 
 ## IDEA相关
 
-### IDEA 无法解析 已安装的 Python 包
+### IDEA 无法解析已安装的 Python 包
 
 来源:[CSDN](https://blog.csdn.net/qq_43354101/article/details/83896825)  
 * File->Project Structure->SDKs->Python 3.x->ClassPath->Add
@@ -20,5 +20,5 @@
 ---
 ## Wiki相关
 
-### Wiki如何上传图片
+### Github/MD如何上传图片
 这里推荐您点一下[这个](https://sm.ms/)呢
