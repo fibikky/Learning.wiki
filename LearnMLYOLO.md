@@ -25,7 +25,7 @@ YOLO论文中，作者还给出一个更轻快的检测网络fast YOLO，它只�
 
 ### 输出representation
 
-YOLO将输入图像分成SxS个格子，每个格子负责检测‘落入’该格子的物体。若某个物体的中心位置的坐标落入到某个格子，那么这个格子就负责检测出这个物体。如下图所示，图中物体狗的中心点（红色原点）落入第5行、第2列的格子内，所以这个格子负责预测图像中的物体狗。
+YOLO将输入图像分成SxS个格子，每个格子负责检测‘落入’该格子的物体。若某个物体的中心位置的坐标落入到某个格子，那么这个格子就负责检测出这个物体。如下图所示，图中物体狗的中心点（红色原点）落入第5行、第2列的格子内，所以这个格子负责预测图像中的物体狗。  
 ![1](https://pic1.zhimg.com/80/v2-4b3c159386ae24809aa6721cf307df30_720w.png)  
 每个格子输出B个bounding box（包含物体的矩形区域）信息，以及C个物体属于某种类别的概率信息。
 
@@ -62,7 +62,7 @@ YOLO对上式loss的计算进行了如下修正。
 * 对于相等的误差值，大物体误差对检测的影响应小于小物体误差对检测的影响。这是因为，相同的位置偏差占大物体的比例远小于同等偏差占小物体的比例。YOLO将物体大小的信息项（w和h）进行求平方根来改进这个问题。（_注：这个方法并不能完全解决这个问题_）。
 
 综上，YOLO在训练过程中Loss计算如下式所示：
-![1](https://pic3.zhimg.com/80/v2-c629e12fb112f0e3c36b0e5dca60103a_720w.png)
+![1](https://pic3.zhimg.com/80/v2-c629e12fb112f0e3c36b0e5dca60103a_720w.png)  
 其中，![公式](https://www.zhihu.com/equation?tex=x%2Cy%2Cw%2CC%2Cp)为网络预测值，![公式](https://www.zhihu.com/equation?tex=x%2Cy%2Cw%2CC%2Cp)帽 为标注值。![公式](https://www.zhihu.com/equation?tex=%5CPi+_%7Bi%7D%5E%7Bobj%7D+)表示物体落入格子i中，![公式](https://www.zhihu.com/equation?tex=%5CPi+_%7Bij%7D%5E%7Bobj%7D+)和![公式](https://www.zhihu.com/equation?tex=%5CPi+_%7Bij%7D%5E%7Bnoobj%7D+)分别表示物体落入与未落入格子i的第j个bounding box内。
 
 注：
