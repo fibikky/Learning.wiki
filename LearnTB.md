@@ -2,24 +2,17 @@
 
 ## 安装TensorBoard 
 ```
-#Terminal
 pip install tensorboard
+pip install tensorboardX
 ```
 
 ## 包的导入
 
 ```python
-from torch.utils.tensorboard import SummaryWriter
-```
-
-导入失败，因为SummaryWriter存在于tensorboardX(其作为tensorboard的子模块)中因此同样通过pip进行安装:
-```
-pip install tensorboardX
+from tensorboardX import SummaryWriter
 ```
 
 ```python
-# 再从tensorboardX导入SummaryWriter
-from tensorboardX import SummaryWriter
 # 其他的包
 from PIL import Image
 import numpy as np
