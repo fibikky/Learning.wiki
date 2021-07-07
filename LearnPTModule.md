@@ -34,3 +34,25 @@ output = modul(x)
 # 打印输出结果
 print(output)
 ```
+
+# 保存和读取模型
+
++ 保存方法_1:
+```python
+# 保存模型结构 + 模型参数
+torch.save(vgg16,"vgg16_method1.pth")
+```
++ 读取方法_1:
+```python
+model = torch.load("vgg16_method1.pth")
+```
++ 保存方法_2:
+```python
+# 保存模型参数(官方推荐)
+torch.save(vgg16.state_dict(),"vgg16_method1.pth")
+```
++ 读取方法_2:
+```python
+vgg16 = torchvision.models.vgg16(pretrained=False)
+vgg16.load_state_dict(torch.load("vgg16_method1.pth"))
+```
